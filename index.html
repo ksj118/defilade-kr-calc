@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>디필레이드(Defilade) 한국어 올인원 계산기 — 부대 비용·방어선 보급·진영 상성·한글패치·모드·맵 코드</title>
+<meta name="description" content="디필레이드(Defilade) Early Access v0.1.277 기준 한국어 통합 툴. 서방·동방·반군 부대·건물 비용 계산기(병영·공장 할인 −2% 최대 −20%, 생산 속도 +25% 최대 2배), 19종 방어선 보급 계산기, 3진영 상성·단축키 치트시트, 한글패치 4종 비교와 Nexus 인기 모드 TOP 10 한국어 가이드, 맵 코드 해독 안내.">
+<meta name="theme-color" content="#111318">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="버건디 게임툴">
+<meta property="og:title" content="디필레이드 한국어 올인원 계산기 — 부대 비용·방어선·상성·한글패치·모드">
+<meta property="og:description" content="EA v0.1.277 기준. 부대·건물 비용 계산기, 19종 방어선 보급 계산기, 진영 상성·단축키, 한글패치 4종과 Nexus 모드 TOP 10, 맵 코드 해독까지 한 페이지에.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="디필레이드 한국어 올인원 계산기">
+<meta name="twitter:description" content="EA v0.1.277 기준 부대 비용·방어선 보급·상성·한글패치·모드·맵 코드 한국어 허브">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%236B1D2F%27/%3E%3Cpath d=%27M16 48V16h14c10 0 18 6 18 16s-8 16-18 16H16zm8-7h6c6 0 10-3 10-9s-4-9-10-9h-6v18z%27 fill=%27%23FFE14D%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#tabs">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="hero-top">
+    <span class="pbadge">비공식 팬 툴 · 버건디 (@burgundy_game)</span>
+    <span class="pbadge ghost">RBGames 비공식 · 게임 판권은 원작자에게</span>
+  </div>
+  <h1>디필레이드 <em>한국어 올인원 계산기</em></h1>
+  <p class="hero-sub">부대·건물 비용 · 19종 방어선 보급 · 3진영 상성·단축키 · 한글패치·모드 · 맵 코드</p>
+  <div class="verbar" role="note">
+    <strong>데이터 기준 EA v0.1.277</strong> <span>(2026-12-26 패치 노트: 유닛 가격·체력·피해·사거리·속도 변동 없음)</span> · 부대 가격은 <strong>Skirmish 기준</strong> · 2026-12-27 확인 ·
+    <span class="warn-txt">최신 패치·모드 가격과 일부 차이 있을 수 있음</span>
+  </div>
+</header>
+
+<nav class="tabbar" id="tabs" role="tablist" aria-label="주요 기능">
+  <button class="tab is-active" role="tab" aria-selected="true" data-tab="army" id="tabbtn-army"><i>1</i><span><b class="t-long">부대·건물 비용</b><b class="t-short">부대 비용</b></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="defence" id="tabbtn-defence"><i>2</i><span><b class="t-long">방어선 보급</b><b class="t-short">방어선</b></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="matchup" id="tabbtn-matchup"><i>3</i><span><b class="t-long">진영 상성·치트시트</b><b class="t-short">상성·치트</b></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="patch" id="tabbtn-patch"><i>4</i><span><b class="t-long">한글패치·모드</b><b class="t-short">한글·모드</b></span></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="maps" id="tabbtn-maps"><i>5</i><span><b class="t-long">맵 코드·모드 호환</b><b class="t-short">맵 코드</b></span></button>
+</nav>
+
+<main>
+  <!-- 1. 부대·건물 비용 계산기 -->
+  <section class="panel is-active" id="panel-army" role="tabpanel" aria-labelledby="tabbtn-army">
+    <div class="planner">
+      <aside class="summary" id="armySummary" aria-live="polite">
+        <div class="sum-head">
+          <span class="sum-title"><span class="dot"></span>부대 합계</span>
+          <button type="button" class="sum-toggle" id="armySumToggle" aria-expanded="false">상세 ▾</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>총 보급</span><b id="aSupply">0</b><small id="aLeft">/ 840</small></div>
+          <div class="stat"><span>총 인원(병력)</span><b id="aMen">0명</b><small id="aMenLeft"></small></div>
+          <div class="stat"><span>생산 시간(병렬)</span><b id="aTimePar">0:00</b><small id="aTimeSer">직렬 0:00</small></div>
+          <div class="stat"><span>차량·항공</span><b id="aHulls">0대</b><small id="aSeats"></small></div>
+        </div>
+        <div class="sum-detail">
+          <div class="bar" aria-hidden="true"><i id="aBar"></i></div>
+          <ul class="kv" id="aDetail"></ul>
+          <div class="sum-actions">
+            <button type="button" class="btn" id="aReset">초기화</button>
+            <button type="button" class="btn gold" id="aCopy">결과 복사</button>
+          </div>
+          <p class="mini-note">건물 비용은 병영 170 · 공장 340 · 연구소 260 · 헬기장 300 · 의무 천막 160(첫 본부 HQ는 무료).</p>
+        </div>
+      </aside>
+
+      <div class="catalog">
+        <div class="ctrl-card">
+          <div class="seg" id="armySides" role="group" aria-label="진영 선택">
+            <button type="button" class="seg-btn is-active" data-side="west">서방 <small>BLUFOR</small></button>
+            <button type="button" class="seg-btn" data-side="east">동방 <small>REDFOR</small></button>
+            <button type="button" class="seg-btn" data-side="rebels">반군 <small>REBELS</small></button>
+          </div>
+          <div class="sliders">
+            <div class="slider">
+              <label for="barracksRange">병영</label>
+              <button type="button" class="step" data-shed="barracks" data-delta="-1" aria-label="병영 1개 빼기">−</button>
+              <input type="range" id="barracksRange" min="0" max="10" step="1" value="0">
+              <button type="button" class="step" data-shed="barracks" data-delta="1" aria-label="병영 1개 더하기">+</button>
+              <output id="barracksOut">0개</output>
+            </div>
+            <div class="slider">
+              <label for="factoryRange">공장</label>
+              <button type="button" class="step" data-shed="factory" data-delta="-1" aria-label="공장 1개 빼기">−</button>
+              <input type="range" id="factoryRange" min="0" max="10" step="1" value="0">
+              <button type="button" class="step" data-shed="factory" data-delta="1" aria-label="공장 1개 더하기">+</button>
+              <output id="factoryOut">0개</output>
+            </div>
+          </div>
+          <div class="ctrl-foot">
+            <span class="chip" id="armyDiscChip">할인 0%</span>
+            <span class="chip" id="armySpeedChip">병영 속도 ×1 · 공장 속도 ×1</span>
+            <label class="inline-num">시작 보급 <input type="number" id="armyStart" value="840" min="0" step="10" inputmode="numeric"></label>
+          </div>
+          <p class="hint">카드를 누르면 수량 +1. 병영·공장을 합친 개수로 모든 훈련 카드가 <strong>−2%/개(최대 −20%)</strong> 할인되고, 같은 종류 건물이 늘면 생산 속도가 <strong>+25%/개(최대 ×2)</strong> 빨라집니다.</p>
+        </div>
+        <div id="armyCards" class="cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 방어선 보급 계산기 -->
+  <section class="panel" id="panel-defence" role="tabpanel" aria-labelledby="tabbtn-defence" hidden>
+    <div class="planner">
+      <aside class="summary" id="defSummary" aria-live="polite">
+        <div class="sum-head">
+          <span class="sum-title"><span class="dot"></span>방어선 합계</span>
+          <button type="button" class="sum-toggle" id="defSumToggle" aria-expanded="false">상세 ▾</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>사용 보급</span><b id="dUsed">0</b><small id="dOf">/ 500</small></div>
+          <div class="stat"><span>남은 보급</span><b id="dLeft">500</b><small id="dCount">0개 항목</small></div>
+        </div>
+        <div class="sum-detail">
+          <div class="bar" aria-hidden="true"><i id="dBar"></i></div>
+          <div class="field-row"><label for="defBudget">보급 예산</label><input type="number" id="defBudget" value="500" min="0" step="10" inputmode="numeric"></div>
+          <div class="seg small" id="defSides" role="group" aria-label="방어선 진영">
+            <button type="button" class="seg-btn is-active" data-dside="all">전체 19종</button>
+            <button type="button" class="seg-btn" data-dside="west">서방·동방 13종</button>
+            <button type="button" class="seg-btn" data-dside="rebels">반군 19종</button>
+          </div>
+          <h3 class="sum-h">역할별 배정 보급</h3>
+          <div id="roleBars" class="rolebars"></div>
+          <h3 class="sum-h">취약점 체크</h3>
+          <ul id="vulnList" class="vuln"></ul>
+          <div class="presets" id="defPresets"></div>
+          <div class="sum-actions">
+            <button type="button" class="btn" id="dReset">초기화</button>
+            <button type="button" class="btn gold" id="dCopy">결과 복사</button>
+          </div>
+          <p class="mini-note">19종 빌드 메뉴 가격(v0.1.277 기준). 역할 태그는 게임 설명에서 정리한 분류로, 게임 내 공식 수식이 아닙니다.</p>
+        </div>
+      </aside>
+      <div class="catalog">
+        <div id="defCards" class="cards def"></div>
+        <p class="hint">19타일 건설 메뉴 기준. 반군 전용 6종(터널·해치·C4·IED·의무소·병영)은 서방·동방에서 숨겨집니다. v0.1.249+ 추가 방어물(방폭벽 8 · 콘크리트 벙커 480 · 전초기지 100)은 19종 메뉴 밖이라 제외했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 진영 상성 & 치트시트 -->
+  <section class="panel" id="panel-matchup" role="tabpanel" aria-labelledby="tabbtn-matchup" hidden>
+    <div id="matchupRoot"></div>
+  </section>
+
+  <!-- 4. 한글패치·모드 허브 -->
+  <section class="panel" id="panel-patch" role="tabpanel" aria-labelledby="tabbtn-patch" hidden>
+    <div id="patchRoot"></div>
+  </section>
+
+  <!-- 5. 맵 코드 / 모드 호환 -->
+  <section class="panel" id="panel-maps" role="tabpanel" aria-labelledby="tabbtn-maps" hidden>
+    <div id="mapsRoot"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <h2>출처 · 기준</h2>
+    <ul id="sourceList" class="sources"></ul>
+    <p class="disclaimer">이 페이지는 <strong>비공식 팬 제작 툴</strong>이며 RBGames·Nexus Mods·각 한글패치 제작자와 무관합니다. 수치·규칙은 공개된 게임 카드·패치 노트·팬 위키를 직접 확인해 정리한 <strong>사실 데이터</strong>만 사용했고, 위키·모드·한글패치의 문장과 파일은 복제·재배포하지 않고 원문 링크만 연결합니다. 가격 충돌 각주: 기관총 34(v0.1.277·0.1.249) vs 36(defiladeguide), 전차 참호 26 vs 24, 터널 병영 130 vs 120, 터널 병영 양성 속도 25%(지상 대비 4배 느림) — 최신 패치를 추적하는 위키 값(34·26·130)을 채택했습니다. 일부 해외 위키가 “19종”이라 부르는 목록에는 방폭벽·콘크리트 벙커·전초기지가 빠져 있고, 이 페이지는 실제 19타일 건설 메뉴를 기준으로 합니다.</p>
+    <p class="credit">제작 · 버건디 (@burgundy_game) · 데이터 갱신 2026-12-27</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
