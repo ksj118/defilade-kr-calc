@@ -339,6 +339,9 @@ td b{color:#fff}
 .burghero .links{margin-top:10px}
 .burgcallout .links{align-items:center;margin-top:8px}
 .burgcallout .mini-note{color:#d8cfa8}
+.ytcredit{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#cfd6e4;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.ytcredit:hover{border-color:var(--gold);color:var(--gold);text-decoration:none}
+.guidecredit{margin:18px 0 4px;text-align:center}
 
 /* ── Responsive ── */
 @media (max-width: 980px){

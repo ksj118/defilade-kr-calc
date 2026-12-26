@@ -623,7 +623,8 @@
       '<div class="caution">⚠ ' + esc(P.caution) + '</div>' +
       '<div class="burgnotes"><p><strong>압축 풀기</strong> — ' + P.where + '</p><p><strong>v1.0.1 수정</strong> — ' + P.fix + '</p><p>' + esc(P.base) + '</p><p class="mini-note">' + esc(P.note) + '</p></div>' +
       '<div class="links"><button type="button" class="gobtn" data-goto="patch">4탭 한글패치·모드에서도 보기 →</button></div>' +
-      '</div></section>';
+      '</div></section>' +
+      '<p class="guidecredit"><a class="ytcredit" href="https://www.youtube.com/@burgundy_game" target="_blank" rel="noopener noreferrer">제작: 버건디 YouTube (@burgundy_game) ↗</a></p>';
 
     $("#guideRoot").innerHTML = h;
   }
