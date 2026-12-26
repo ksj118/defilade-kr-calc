@@ -329,9 +329,9 @@ td b{color:#fff}
 .dlbtn:hover{background:#fff07a;text-decoration:none}
 .links .dlbtn{background:var(--gold);color:#1b1500;border-color:var(--gold);padding:5px 10px;font-size:12px;font-weight:800;margin-top:0}
 .links .gobtn{margin-top:0}
-.steps{margin:0 0 10px;padding:0;list-style:none;counter-reset:st;display:grid;gap:6px;font-size:13px;color:#dfe5f0}
-.steps li{counter-increment:st;display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start}
-.steps li::before{content:counter(st);display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--panel2);border:1px solid var(--line2);color:var(--gold);font-weight:900;font-size:12px}
+.steps{margin:0 0 10px;padding:0;list-style:none;counter-reset:st;display:grid;gap:7px;font-size:13px;color:#dfe5f0}
+.steps li{counter-increment:st;position:relative;padding-left:32px;min-height:22px;line-height:1.6}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:var(--panel2);border:1px solid var(--line2);color:var(--gold);font-weight:900;font-size:12px;line-height:1}
 .steps code,.burgcallout code,.burgnotes code{font-family:var(--mono);font-size:12px;background:var(--char);border:1px solid var(--line2);border-radius:5px;padding:1px 5px;color:var(--gold)}
 .burgnotes{margin-top:10px;display:grid;gap:4px;font-size:12.5px;color:#cfd6e4}
 .burgnotes p{margin:0;line-height:1.55}
