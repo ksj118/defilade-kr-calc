@@ -4,12 +4,24 @@
 데이터 기준: **Early Access v0.1.277** (2026-12-26 패치 노트: 유닛 가격·체력·피해·사거리·속도 변동 없음) · 부대 가격은 **Skirmish 기준** · 2026-12-27 확인.
 > 최신 패치·모드·가격과 일부 차이 있을 수 있음 — 화면 상단과 각주에 명시.
 
-## 탭 구성 (5탭)
+## 탭 구성 (6탭)
 1. **부대·건물 비용 계산기** — 서방/동방/반군 선택, 병영·공장 수 슬라이더(각각 +2% 할인, 합산 최대 −20% / 같은 종류 1개당 생산 속도 +25%, 최대 ×2), 유닛 카드 수량 조절 → 총 보급, 건물 포함 총액, 총 인원(분대+승무원), 생산 시간(병렬/직렬, 대기열별), 차량·항공 대수, 시작 보급(840)·시작 인력 대비 남음/초과, 초기화·결과 복사.
 2. **방어선 보급 계산기** — 19타일 건설 메뉴 19종(반군 전용 6종 포함), 예산(기본 500) 직접 조절, 역할별 배정 보급 바(대드론/대전차/대보병/기동·잠입/철거/보급·의무), 취약점 체크(대드론·대전차·대보병·보급 거점·예산 초과), 예시 편성 3종 + 초기화, 결과 복사.
 3. **3진영 상성·치트시트** — 진영 카드(시작 인력·상한·회복), 3×3 상성·대처 매트릭스, 핵심 수치(자세·참호·폭발·장갑·의무·경제), 단축키 치트시트.
 4. **한글패치·모드 허브** — 한글패치 4종 비교표 + 상세 카드(링크만), **Nexus 인기 모드 TOP 10 한국어 가이드**(설치 순서, 치트·샌드박스 모드 싱글·스커미시 전용 표시), 재배포 금지 안내.
 5. **맵 코드·모드 호환** — 맵 코드 해독기(붙여넣기 → 설정 풀이; **게임 내 직접 입력·불러오기 미지원** 경고 고정), 코드 구성표, 맵 생성기(Classic) 설정 11행, 모드 호환성 메모, 맵 코드 예시 4개.
+6. **입문·공략** — 초보 첫 판 5분 핵심 체크리스트(참호 0 보급·자세/엄폐·마을→FOB·의무병 6.0초 vs 11.5초·병영/공장 할인 −2%/개 최대 −20%; 항목별 출처), 자주 막히는 3가지(대FPV 드론·대장갑·보급 유지; 방어선 예시 편성으로 바로 이동하는 버튼), **버건디 한글패치 v1.0.1 10초 설치법**(FULL 3.99MB / KO_ONLY 318KB Google Drive 링크·옵션 표시명 `한국어 (버건디 v1)`·주의·기반 표기).
+
+## 방문자 카운터 (0원·광고 0%·자체 쿠키/개인정보 0)
+- **Abacus**(`https://abacus.jasoncameron.dev`, 무료 공개 카운터 API) — 누적 `ksj118.github.io/defilade-kr-calc-total`, 오늘(KST) `ksj118.github.io/defilade-kr-calc-d-YYYYMMDD`.
+- 첫 방문(탭 세션)에만 `/hit`, 같은 탭 새로고침은 sessionStorage로 `/get`만 호출. 응답 실패·광고차단 시 배지는 `—` 유지(계산기 기능 무영향, 에러 문구 없음).
+- 위치: 헤더 좌상단 배지(`#visitorPill`) + 푸터(`#visitorCount`).
+
+## 버건디 한글패치 v1.0.1 (이 페이지 제작)
+- 상단 배너(`#koBanner`) + 4탭 최상단 콜아웃 + 6탭 입문·공략 카드에 FULL/KO_ONLY 링크 배치. 옵션 표시명 `한국어 (버건디 v1)` · 10,725키 전수 검증 · `.exe` 0개 · `원클릭_설치.bat`·`제거.bat` 포함 · v0.1.277(build 26 Dec 12:20) 실기 정상 작동 확인.
+- FULL(신규/다른 한패, 3.99MB): `https://drive.google.com/file/d/1EfsJvy6HC7gMEqtZfsVNtbefwRCokm4o/view?usp=drivesdk`
+- KO_ONLY(기존 defilade-babel 덮어쓰기, 318KB): `https://drive.google.com/file/d/1utzW_TqGeS3C7lv9y6pQ0iAClhFrlf2a/view?usp=drivesdk`
+- 기반: MIT `devjoi2018/defilade-babel` v1.1.1 + 버건디 용어·HUD·문장 120건 교정.
 
 ## 파일
 - `index.html` · `styles.css` · `data.js` · `app.js` — 사이트 본체 (정적, 그대로 호스팅 가능)
@@ -79,6 +91,6 @@
 - `mobile_01_army.png`, `mobile_01b_army_scrolled.png`, `mobile_02_army_detail.png`, `mobile_03_defence.png`, `mobile_04_defence_cards.png`, `mobile_05_patch.png`, `mobile_06_maps.png` (390×844 @2x)
 
 ## 배포 메모
-- 정적 파일만 있으므로 GitHub Pages·Cloudflare Pages·Netlify 등에 폴더를 그대로 올리면 됨 (`index.html`이 루트).
-- **이 작업에서는 배포하지 않음.** 이 환경의 `gh` 토큰은 `GH_TOKEN` 만료로 인증 실패(`gh auth status` → invalid token)이고, 사용자 GitHub 계정으로 공개 저장소를 만들면 익명성 규칙(채널 표기 `버건디 (@burgundy_game)`만 사용)과 충돌하므로 사용자 확인 없이 푸시 금지.
-- 익명 배포가 필요하면: 별도 익명 계정의 GitHub Pages 또는 Cloudflare Pages 직접 업로드(드래그&드롭, 계정 이메일만 노출)를 권장.
+- 라이브: **https://ksj118.github.io/defilade-kr-calc/** · 저장소: **https://github.com/ksj118/defilade-kr-calc** (GitHub Pages, `index.html` 루트 · README.md/app.js/data.js/index.html/styles.css 5개 파일).
+- 재배포: 수정 후 `git add -A && git commit && git push` → GitHub Pages 자동 반영(1~2분).
+- 로컬 단일 HTML 검증: `python3 test_guide_counter.py` (Abacus 요청은 mock 처리해 실제 카운터 미오염).

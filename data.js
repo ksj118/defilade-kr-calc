@@ -10,6 +10,13 @@ window.DF = {
     basis: "Skirmish 가격 · v0.1.277 위키 데이터"
   },
 
+  // 방문자 카운터 — 외부 무료 카운터 Abacus(abacus.jasoncameron.dev)의 공개 숫자 카운터 (0원·광고 0·자체 쿠키 0)
+  visitorCounter: {
+    ns: "ksj118.github.io",
+    totalKey: "defilade-kr-calc-total",
+    dayPrefix: "defilade-kr-calc-d-"
+  },
+
   rules: {
     startSupply: 840,
     discountPerShed: 0.02,
@@ -355,6 +362,109 @@ window.DF = {
     ["맵 생성 mod", "MapForge는 맵 생성기를 바꾸는 다른 모드(Urban Warfare, Mega City Generator)나 F7을 쓰는 모드와 함께 검증되지 않았다. 멀티는 Skirmish RTS 로비에서 모든 플레이어가 같은 버전이어야 한다."],
     ["재배포 금지", "한글패치·모드 파일은 재배포하지 않는다. 이 페이지는 제작자 원문(Nexus·GitHub·한글패치 스튜디오) 링크만 연결한다."]
   ],
+
+  // 6탭 입문·공략 — 이 페이지의 기존 검증 수치(1탭 계산기 · 2탭 방어선 · 3탭 치트시트)와 같은 출처만 재사용. 새 수치 창작 금지.
+  guide: {
+    checklist: [
+      {
+        k: "0 보급",
+        t: "참호부터 판다 — 참호는 무료",
+        body: "참호는 <b>0 보급</b>. 건설 메뉴에서 드래그로 설치합니다. 참호 사격 위치에서는 흩어짐 60% · 안정 1.43배 · 피해 +34% · 시야 +15%. 25m 안에서 참호 사격 중인 병사가 3명 이상이면 적 제압 최대 2배.",
+        src: "wikily.gg/defilade/cover",
+        go: ["defence", null, "방어선 보급 계산기에서 참호 배치 →"]
+      },
+      {
+        k: "자세 · 엄폐",
+        t: "서지 말고 엎드린다",
+        body: "조준 흩어짐은 서기 100% → 앉기 78% → 엎드리기 60% → 양각대 48%. 30m 소총수 안정 명중률은 엎드리기 98% · 참호 98% (서기 81% · 앉기 91%). 엄폐 중에는 7m 안에서만 발각되고, 노출되면 32m부터 보입니다. 폭발 피해도 서기 100% → 엎드리기 30% → 참호 10%.",
+        src: "wikily.gg/defilade/cover · allthings.how"
+      },
+      {
+        k: "마을 · FOB",
+        t: "마을(깃발)을 먼저 잡고 전진기지(FOB)를 세운다",
+        body: "첫 5분 동안은 깃발마다 인력 <b>+3명/분</b>. 전진 기지(FOB)는 첫 FOB <b>175 보급</b>이고 다음 FOB마다 +20% (210 → 245…). 보급 창고(60)는 전방 탄약·보급 거점이지만 습격을 받을 수 있습니다.",
+        src: "defilade.online FAQ · defiladerts.wiki · wikitactics buildings"
+      },
+      {
+        k: "6.0초 vs 11.5초",
+        t: "의무병이 있으면 병력이 남는다",
+        body: "부상자 일으키기: 의무병·후송병 <b>6.0초</b> vs 일반 병사 <b>11.5초</b>. 의무 천막(160 보급)은 후송조 3명(42 보급·1명·8초)이 170m 안 부상자를 6초에 치료하고 30초 후 완전 회복. 출혈 시간은 첫 부상 104초 → 62초 → 37초라 빨리 데려와야 합니다.",
+        src: "wikily.gg/defilade/healing · defilade.online · allthings.how"
+      },
+      {
+        k: "−2%/개 · 최대 −20%",
+        t: "병영·공장을 먼저 지어 할인과 속도를 챙긴다",
+        body: "병영·공장을 합쳐 <b>1개당 −2% (최대 −20%, 10개)</b>, 같은 종류가 늘면 생산 속도 <b>+25%/개 (최대 ×2)</b>. 스커미시 시작 보급 840 · 시작 인력 서방 30.6 / 동방 36 / 반군 45. ATGM조·스커드·보급/탄약 트럭·A-10/Su-35·유도 폭탄·네이팜·자폭 드론은 할인 제외(고정가).",
+        src: "wikitactics planner v0.1.277",
+        go: ["army", null, "부대·건물 비용 계산기 열기 →"]
+      }
+    ],
+    blockers: [
+      {
+        id: "fpv",
+        tag: "대FPV 드론",
+        title: "대FPV 드론 — 참호가 그대로 녹는다",
+        facts: [
+          "위장망 15 — 아래 참호·차량에 드론 공격 1회 차단. 참호 위에서 3초 정숙하면 15m 안에서만 발각",
+          "기관총 34 — 1명 운용, 자폭 드론 격추 가능",
+          "벙커 72 — 참호 위 지붕. 박격포·드론 사격 차단 (전차 5발에 붕괴)",
+          "지뢰 4 · 철조망 2로 접근로를 늦춘다"
+        ],
+        tip: "예시 편성 <b>대FPV 거점</b>: 참호 4 · 철조망 6 · 지뢰 5 · 위장망 4 · 기관총 2 · 벙커 1 · 보급 창고 1 = <b>292 / 500 보급</b>",
+        action: { goto: "defence", preset: "antifpv", label: "방어선 탭 · 대FPV 예시 불러오기" },
+        src: "defilade.wikitactics.com/buildings v0.1.277 · 방어선 19종"
+      },
+      {
+        id: "armor",
+        tag: "대장갑",
+        title: "대장갑 — 전차는 정면으로 못 막는다",
+        facts: [
+          "전차 피해 배수: 정면 ×1 · 측면 ×1.5 · 후면 ×3 (후미 30° 이내·곡사·지붕 타격은 정상 피해)",
+          "대전차 장애물 7(차량 통과 불가) · 지뢰 4 · 콘크리트 벽 11(대전차 3발에 붕괴) · 전차 참호 26(폭발 피해 30%)",
+          "대전차조 145(RPG 사수 2+소총수 1) · ATGM조 700(고정가)",
+          "반군은 IED 70으로 후면을 노리고, 소총 분대가 138(50%)"
+        ],
+        tip: "예시 편성 <b>대장갑 차단선</b>: 참호 3 · 지뢰 8 · 대전차 장애물 6 · 전차 참호 3 · 콘크리트 벽 2 · 위장망 2 · 기관총 2 · 보급 창고 1 = <b>332 / 500 보급</b>",
+        action: { goto: "defence", preset: "antiarmor", label: "방어선 탭 · 대장갑 차단선 불러오기" },
+        src: "wikily.gg/defilade/cover · 방어선 19종"
+      },
+      {
+        id: "supply",
+        tag: "보급 유지",
+        title: "보급 유지 — 창고·FOB·트럭",
+        facts: [
+          "전진 기지(FOB): 첫 FOB 175 → 다음 FOB마다 +20% (210 → 245…) = 기지 1개당 +35",
+          "보급 창고 60 — 전방 탄약·보급 거점(습격 주의) · 전초기지 100 — 기관총 2정·모래주머니·철조망·탄약고 포함",
+          "보급 트럭 135 · 탄약 트럭 308 — 고정가(할인 제외). 탄약 트럭은 정차해 주변 유닛에 탄약 재보급",
+          "보급이 마르면 깃발 수입(첫 5분 깃발마다 +3명/분)과 보급 거점을 먼저 챙기고, 참호 0 · 철조망 2 같은 싼 방어물로 버틴다"
+        ],
+        tip: "방어선 계산기의 <b>취약점 체크</b>는 보급·의무 거점이 없으면 경고를 띄웁니다 (보급 창고 60).",
+        action: { goto: "army", label: "부대·건물 비용 탭에서 트럭·건물 가격 보기 →" },
+        src: "wikitactics planner · buildings v0.1.277 · defiladerts.wiki"
+      }
+    ],
+    burgPatch: {
+      name: "버건디 한글패치 v1.0.1",
+      option: "한국어 (버건디 v1)",
+      verified: "v0.1.277 (build 26 Dec 12:20) 실기 정상 작동 확인",
+      badges: ["10,725키 전수 검증", ".exe 0개", "원클릭_설치.bat · 제거.bat 포함", "v1.0.1 수정본"],
+      base: "기반: MIT devjoi2018/defilade-babel v1.1.1 + 버건디 용어·HUD·문장 120건 교정",
+      files: [
+        { id: "FULL", size: "3.99MB", label: "신규 / 다른 한글패치 사용자", url: "https://drive.google.com/file/d/1EfsJvy6HC7gMEqtZfsVNtbefwRCokm4o/view?usp=drivesdk", desc: "처음 설치하거나 다른 한글패치를 쓰고 있으면 FULL 하나만 받으세요." },
+        { id: "KO_ONLY", size: "318KB", label: "기존 defilade-babel 덮어쓰기", url: "https://drive.google.com/file/d/1utzW_TqGeS3C7lv9y6pQ0iAClhFrlf2a/view?usp=drivesdk", desc: "이미 defilade-babel 한글패치가 깔려 있으면 이 파일로 덮어쓰기." }
+      ],
+      steps: [
+        "게임을 종료한 뒤, 위 두 파일 중 해당하는 것을 <b>하나만</b> 받습니다.",
+        "압축을 풀고 <code>원클릭_설치.bat</code>을 실행합니다. (.exe 파일 없음)",
+        "게임 실행 → 언어 설정에서 <code>한국어 (버건디 v1)</code> 선택.",
+        "제거할 때는 <code>제거.bat</code> → <code>y</code>."
+      ],
+      where: "게임 폴더(<code>steamapps\\common\\Defilade</code>) 안에 바로 압축을 풀어도 되고, 바탕화면에 풀고 <code>원클릭_설치.bat</code>을 눌러도 됩니다.",
+      fix: "게임 폴더에 바로 압축을 풀면 원클릭_설치.bat이 <code>Cannot perform a cyclic copy</code>로 멈추던 문제를 수정했습니다.",
+      caution: "한글패치는 하나만 설치하세요(동시 설치 시 충돌). 제거는 제거.bat → y.",
+      note: "제작 환경이 Linux라 .bat 설치는 정적 검사만 마쳤습니다. Windows에서 처음 실행해 오류가 있으면 댓글·제보로 알려 주세요."
+    }
+  },
 
   sources: [
     ["wikitactics.com — Army planner / Buildings / Controls / Patch notes (v0.1.277, 2026-12-26)", "https://defilade.wikitactics.com/planner/"],

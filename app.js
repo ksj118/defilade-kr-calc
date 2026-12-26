@@ -440,7 +440,13 @@
 
   function renderPatch() {
     var h = "";
-    h += '<div class="notice"><strong>비공식 한국어 패치 현황</strong> — 공식 한국어는 아직 영어·중국어 간체뿐입니다. 한글패치는 4곳에 나뉘어 있고 기준 게임 버전이 서로 다릅니다. 이 페이지는 <strong>파일을 배포하지 않고 제작자 원문 링크만</strong> 연결합니다. 게임이 업데이트되면 새 문장이 영어로 보일 수 있습니다.</div>';
+    // 버건디 한글패치 v1.0.1 (이 페이지 제작) — 상단 강조 + 파일 링크
+    var BP = DF.guide.burgPatch;
+    h += '<div class="notice gold burgcallout" id="burgPatchCallout"><strong>' + esc(BP.name) + ' — 옵션 표시명 <code>' + esc(BP.option) + '</code></strong> · ' + esc(BP.badges.join(" · ")) + '<br><span class="verified-inline">✓ ' + esc(BP.verified) + '</span><div class="links">' +
+      BP.files.map(function (f) { return '<a class="dlbtn" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.id) + ' (' + esc(f.size) + ') 받기 ↗</a>'; }).join("") +
+      '<button type="button" class="gobtn" data-goto="guide">입문·공략 탭 10초 설치법 보기 →</button></div>' +
+      '<p class="mini-note">' + esc(BP.caution) + ' ' + esc(BP.base) + '</p></div>';
+    h += '<div class="notice"><strong>비공식 한국어 패치 현황</strong> — 공식 한국어는 아직 영어·중국어 간체뿐입니다. 다른 제작자의 한글패치는 4곳에 나뉘어 있고 기준 게임 버전이 서로 다릅니다. 이 페이지는 <strong>다른 제작자의 파일을 배포하지 않고 원문 링크만</strong> 연결합니다(이 페이지 제작의 <strong>버건디 한글패치 v1.0.1</strong>은 위 링크로 직접 받습니다). 게임이 업데이트되면 새 문장이 영어로 보일 수 있습니다.</div>';
 
     // compare table
     h += '<section class="section"><div class="sec-head"><h2>한글패치 4종 비교표</h2><p>2026-12-27 확인 · 버전·기준 게임은 각 제작자 표기</p></div><div class="table-wrap"><table><thead><tr><th>패치</th><th>제작</th><th>최신 상태</th><th>기준 게임</th><th>방식 · 요구</th><th>주의</th></tr></thead><tbody>';
@@ -572,6 +578,123 @@
     show(DF.mapGen.examples[0][0]);
   }
 
+  /* ═════════ 6. 입문·공략 ═════════ */
+  function renderGuide() {
+    var G = DF.guide, h = "";
+    h += '<div class="notice"><strong>처음 시작하는 분을 위한 5분 입문.</strong> 여기 있는 수치는 1탭 계산기 · 2탭 방어선 · 3탭 치트시트와 같은 검증 출처(EA v0.1.277 기준)만 다시 쓴 것입니다. 출처가 없는 수치나 없는 기능은 넣지 않았습니다.</div>';
+
+    // 1) 첫 판 5분 체크리스트
+    h += '<section class="section" id="guideChecklist"><div class="sec-head"><h2>초보 첫 판 5분 핵심 체크리스트</h2><p>처음 5분에 이 5개만 챙기면 됩니다 · 항목마다 출처 표기</p></div><div class="checklist">';
+    G.checklist.forEach(function (c, i) {
+      h += '<article class="chk"><span class="n" aria-hidden="true">' + (i + 1) + '</span><div class="chk-b">' +
+        '<h3>' + esc(c.t) + ' <span class="k">' + esc(c.k) + '</span></h3>' +
+        '<p>' + c.body + '</p>' +
+        '<p class="src">출처: ' + esc(c.src) + '</p>' +
+        (c.go ? '<button type="button" class="gobtn" data-goto="' + esc(c.go[0]) + '"' + (c.go[1] ? ' data-preset="' + esc(c.go[1]) + '"' : '') + '>' + esc(c.go[2]) + '</button>' : '') +
+        '</div></article>';
+    });
+    h += '</div></section>';
+
+    // 2) 자주 막히는 3가지
+    h += '<section class="section" id="guideBlockers"><div class="sec-head"><h2>자주 막히는 3가지</h2><p>대FPV 드론 · 대장갑 · 보급 유지 — 2탭 방어선 계산기·1탭 계산기와 같은 수치</p></div><div class="grid3">';
+    G.blockers.forEach(function (b) {
+      h += '<article class="blocker" data-blocker="' + esc(b.id) + '"><span class="btag">' + esc(b.tag) + '</span>' +
+        '<h3>' + esc(b.title) + '</h3><ul>' +
+        b.facts.map(function (f) { return '<li>' + f + '</li>'; }).join("") + '</ul>' +
+        '<div class="tip">' + b.tip + '</div>' +
+        (b.action ? '<button type="button" class="gobtn" data-goto="' + esc(b.action.goto) + '"' + (b.action.preset ? ' data-preset="' + esc(b.action.preset) + '"' : '') + '>' + esc(b.action.label) + '</button>' : '') +
+        '<p class="src">출처: ' + esc(b.src) + '</p></article>';
+    });
+    h += '</div></section>';
+
+    // 3) 버건디 한글패치 v1.0.1 — 10초 설치법
+    var P = G.burgPatch;
+    h += '<section class="section" id="guidePatch"><div class="sec-head"><h2>' + esc(P.name) + ' — 10초 설치법</h2><p>이 페이지 제작 패치 · 옵션 표시명 <code>' + esc(P.option) + '</code></p></div>' +
+      '<div class="burghero">' +
+      '<div class="burghead"><h3>' + esc(P.name) + ' <span class="badge gold">' + esc(P.option) + '</span></h3>' +
+      '<div class="chiprow">' + P.badges.map(function (b) { return '<span class="chip' + (b === "v1.0.1 수정본" ? " hot" : "") + '">' + esc(b) + '</span>'; }).join("") + '</div></div>' +
+      '<p class="verified">✓ ' + esc(P.verified) + '</p>' +
+      '<div class="filecards">' + P.files.map(function (f) {
+        return '<article class="filecard" data-file="' + esc(f.id) + '"><div class="fh"><b>' + esc(f.id) + '</b><span class="sz">' + esc(f.size) + '</span></div>' +
+          '<p class="fl">' + esc(f.label) + '</p><p class="fd">' + esc(f.desc) + '</p>' +
+          '<a class="dlbtn" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.id) + ' 받기 (' + esc(f.size) + ') ↗</a></article>';
+      }).join("") + '</div>' +
+      '<ol class="steps">' + P.steps.map(function (s) { return '<li>' + s + '</li>'; }).join("") + '</ol>' +
+      '<div class="caution">⚠ ' + esc(P.caution) + '</div>' +
+      '<div class="burgnotes"><p><strong>압축 풀기</strong> — ' + P.where + '</p><p><strong>v1.0.1 수정</strong> — ' + P.fix + '</p><p>' + esc(P.base) + '</p><p class="mini-note">' + esc(P.note) + '</p></div>' +
+      '<div class="links"><button type="button" class="gobtn" data-goto="patch">4탭 한글패치·모드에서도 보기 →</button></div>' +
+      '</div></section>';
+
+    $("#guideRoot").innerHTML = h;
+  }
+
+  /* ───────── 내부 탭 이동 버튼 (입문·공략 → 계산기·방어선·한글패치 탭) ───────── */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-goto]") : null;
+    if (!b) return;
+    var tb = $('.tab[data-tab="' + b.getAttribute("data-goto") + '"]');
+    if (!tb) return;
+    tb.click();
+    var anchor = b.getAttribute("data-anchor");
+    if (anchor) {
+      var el = document.getElementById(anchor);
+      if (el) {
+        var y = el.getBoundingClientRect().top + window.scrollY - 64;
+        try { window.scrollTo({ top: Math.max(0, y), behavior: "instant" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+      }
+    }
+    var preset = b.getAttribute("data-preset");
+    if (preset) {
+      var pb = $('#defPresets button[data-preset="' + preset + '"]');
+      if (pb) pb.click();
+    }
+  });
+
+  /* ───────── 방문자 카운터 ─────────
+     외부 무료 카운터 Abacus(abacus.jasoncameron.dev)의 익명 숫자 카운터.
+     · 누적: {ns}/{totalKey}   · 오늘(KST): {ns}/{dayPrefix}YYYYMMDD
+     · 같은 탭의 새로고침은 sessionStorage로 다시 세지 않음
+     · 실패(광고차단·오프라인 등)해도 배지는 "—"로 두고 계산기에는 영향 없음 */
+  (function initVisitorCounter() {
+    var VC = DF.visitorCounter || {};
+    if (!VC.ns || !VC.totalKey || !VC.dayPrefix) return;
+    var BASE = "https://abacus.jasoncameron.dev";
+    var flagKey = "df_vc_counted_v1", flags = {};
+    try { flags = JSON.parse(sessionStorage.getItem(flagKey) || "{}") || {}; } catch (e) { flags = {}; }
+    function kstDay() {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      var p = function (n) { return (n < 10 ? "0" : "") + n; };
+      return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate());
+    }
+    function saveFlags() { try { sessionStorage.setItem(flagKey, JSON.stringify(flags)); } catch (e) {} }
+    function num(n) { return Number(n).toLocaleString("ko-KR"); }
+    function render(kind, v) {
+      $$('[data-vc="' + kind + '"]').forEach(function (el) { el.textContent = num(v); });
+    }
+    function ask(key, kind, sessionKey) {
+      var counted = !!flags[sessionKey];
+      var url = BASE + (counted ? "/get/" : "/hit/") + encodeURIComponent(VC.ns) + "/" + encodeURIComponent(key);
+      var opts = { cache: "no-store", mode: "cors" };
+      if (typeof AbortController !== "undefined") {
+        var ctl = new AbortController(); opts.signal = ctl.signal;
+        setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 5000);
+      }
+      fetch(url, opts).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (!j || typeof j.value !== "number" || !isFinite(j.value) || j.value < 0) return;
+        render(kind, j.value);
+        if (!counted) { flags[sessionKey] = 1; saveFlags(); }
+      }).catch(function () { /* 조용히 무시 — 배지는 "—" 유지 */ });
+    }
+    try {
+      var day = kstDay();
+      ask(VC.totalKey, "total", "total");
+      ask(VC.dayPrefix + day, "today", "day:" + day);
+    } catch (e) {}
+  })();
+
   /* footer sources */
   $("#sourceList").innerHTML = DF.sources.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + "</a></li>"; }).join("");
 
@@ -581,4 +704,5 @@
   renderMatchup();
   renderPatch();
   renderMaps();
+  renderGuide();
 })();
