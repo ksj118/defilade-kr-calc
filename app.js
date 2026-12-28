@@ -696,6 +696,62 @@
     } catch (e) {}
   })();
 
+  /* ───────── 비공개 카운터 (UV · 다운로드 클릭) ─────────
+     공개 화면에는 표시하지 않고 '웹툴 관제탑'에서만 조회하는 Abacus 익명 카운터.
+     · UV: 같은 브라우저 평생 1회(seen_total) · 하루 1회(seen_d_YYYYMMDD)만 /hit/
+     · 다운로드 클릭: '한패·다운로드·패치·Nexus·Drive·GitHub' 다운로드성 외부 링크를
+       누를 때 같은 브라우저 1회(seen_dl_total) · 하루 1회(seen_dl_d_YYYYMMDD)만 /hit/
+     · localhost·127.0.0.1·file:// · ?nocounter=1 에서는 호출하지 않음 */
+  (function initPrivateCounters() {
+    var VC = DF.visitorCounter || {};
+    if (!VC.ns || !VC.uvTotalKey || !VC.uvDayPrefix) return;
+    var proto = location.protocol, host = location.hostname;
+    if (proto !== "https:" && proto !== "http:") return;
+    if (host === "localhost" || host === "127.0.0.1" || host === "0.0.0.0" || host === "[::1]") return;
+    if (/[?&]nocounter=1/.test(location.search)) return;
+
+    var BASE = "https://abacus.jasoncameron.dev";
+    function kstDay() {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      var p = function (n) { return (n < 10 ? "0" : "") + n; };
+      return d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate());
+    }
+    function seen(k) { try { return localStorage.getItem(k) === "1"; } catch (e) { return false; } }
+    function mark(k) { try { localStorage.setItem(k, "1"); } catch (e) {} }
+    function hit(key, flagKey, keepalive) {
+      if (!key || seen(flagKey)) return;
+      var opts = { cache: "no-store", mode: "cors" };
+      if (keepalive) opts.keepalive = true;
+      try {
+        fetch(BASE + "/hit/" + encodeURIComponent(VC.ns) + "/" + encodeURIComponent(key), opts)
+          .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function (j) { if (j && typeof j.value === "number" && isFinite(j.value) && j.value >= 0) mark(flagKey); })
+          .catch(function () { /* 조용히 무시 — 다음 방문/클릭 때 다시 시도 */ });
+      } catch (e) {}
+    }
+    try {
+      var day = kstDay();
+      hit(VC.uvTotalKey, "seen_total");
+      hit(VC.uvDayPrefix + day, "seen_d_" + day);
+    } catch (e) {}
+
+    if (VC.dlTotalKey && VC.dlDayPrefix) {
+      var DL_RE = /한패|다운로드|패치|nexus|drive\.google|github|받기/i;
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (!/^https?:\/\//i.test(href)) return;
+        try { if (new URL(href, location.href).hostname === location.hostname) return; } catch (err) { return; }
+        var label = (a.textContent || "") + " " + (a.getAttribute("title") || "") + " " + (a.getAttribute("aria-label") || "") + " " + href;
+        if (!DL_RE.test(label)) return;
+        var dlDay = kstDay();
+        hit(VC.dlTotalKey, "seen_dl_total", true);
+        hit(VC.dlDayPrefix + dlDay, "seen_dl_d_" + dlDay, true);
+      }, true);
+    }
+  })();
+
   /* footer sources */
   $("#sourceList").innerHTML = DF.sources.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + "</a></li>"; }).join("");
 

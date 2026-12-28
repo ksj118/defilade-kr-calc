@@ -14,7 +14,12 @@ window.DF = {
   visitorCounter: {
     ns: "ksj118.github.io",
     totalKey: "defilade-kr-calc-total",
-    dayPrefix: "defilade-kr-calc-d-"
+    dayPrefix: "defilade-kr-calc-d-",
+    // 비공개 카운터 — 공개 화면에 표시하지 않고 '웹툴 관제탑'에서만 조회 (Abacus · 같은 브라우저 최초 1회만 hit)
+    uvTotalKey: "defilade-kr-calc-uv-total",
+    uvDayPrefix: "defilade-kr-calc-uv-d-",
+    dlTotalKey: "defilade-kr-calc-dl-total",
+    dlDayPrefix: "defilade-kr-calc-dl-d-"
   },
 
   rules: {
